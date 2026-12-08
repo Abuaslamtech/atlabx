@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Page Not Found | AtlabX"
+  description="The page you requested could not be found."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="pt-36 pb-28 md:pt-44 md:pb-36 bg-[#FAFAFA] min-h-[75vh] flex items-center">
+    <div class="container-xl max-w-3xl">
+      <span class="font-mono text-xs font-semibold tracking-widest uppercase text-[#0052FF] block mb-4">
+        [ 404 // Not Found ]
+      </span>
+      <h1 class="text-4xl sm:text-6xl font-bold text-[#0A0A0A] tracking-[-0.035em] leading-tight">
+        This route doesn't exist.
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-[#525252] leading-relaxed max-w-xl">
+        The page may have moved or the URL may be mistyped. Head back home or browse our shipped projects.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="/"
+          class="px-5 py-3 rounded-xl bg-[#0A0A0A] text-white font-semibold text-sm hover:bg-neutral-800 transition-colors inline-flex items-center gap-2"
+        >
+          <span>Back to Home</span>
+        </a>
+        <a
+          href="/work"
+          class="px-5 py-3 rounded-xl bg-white text-[#0A0A0A] border border-neutral-200 font-semibold text-sm hover:border-neutral-400 transition-colors inline-flex items-center gap-2"
+        >
+          <span>View Selected Work</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
