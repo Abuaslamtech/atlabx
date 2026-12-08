@@ -62,6 +62,8 @@ const featuredStudies = caseStudies.filter((s) => s.featured)
                     <img
                       src={study.image}
                       alt={study.title}
+                      width={study.imageWidth}
+                      height={study.imageHeight}
                       class="w-full h-full object-cover object-top"
                       loading="lazy"
                     />

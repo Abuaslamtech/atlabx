@@ -14,6 +14,8 @@ export const Logo = () => (
     <img
       src="/atlabx-logo-horizontal-black.svg"
       alt="AtlabX | Senior Software Engineering Studio"
+      width={760}
+      height={256}
       className="h-7 w-auto transition-opacity duration-200 group-hover:opacity-80"
     />
   </a>
