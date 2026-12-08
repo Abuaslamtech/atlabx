@@ -1,5 +1,3 @@
-import React from 'react'
-
 const variants = {
   primary:
     'bg-[#0A0A0A] text-white hover:bg-neutral-800 border border-[#0A0A0A] shadow-sm active:scale-[0.98]',
@@ -41,7 +39,7 @@ const Button = ({
 
   if (href) {
     return (
-      <a href={href} className={classes} {...props}>
+      <a href={href} onClick={onClick} className={classes} {...props}>
         {children}
       </a>
     )

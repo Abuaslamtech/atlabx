@@ -55,7 +55,7 @@ export default {
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both',
-        'fade-in':    'fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'fade-in':    'fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
       keyframes: {
         fadeInUp: {

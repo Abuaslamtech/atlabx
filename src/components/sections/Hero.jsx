@@ -1,6 +1,5 @@
-import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, Calendar } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import Button from '../ui/Button'
 
 export const Hero = () => {
@@ -71,13 +70,16 @@ export const Hero = () => {
           >
             <Button
               href="#contact"
-              onClick={() => handleScroll('#contact')}
+              onClick={(e) => {
+                e.preventDefault()
+                handleScroll('#contact')
+              }}
               variant="primary"
               size="lg"
               className="text-base px-7 py-3.5 shadow-sm hover:shadow"
             >
-              <Calendar size={17} className="text-neutral-400" />
-              <span>Book a 15-Min Call</span>
+              <span>Start a Project</span>
+              <ArrowRight size={17} className="text-neutral-400" />
             </Button>
 
             <a

@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { ArrowUpRight, ArrowRight, FileText, Calendar } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowRight, Check, FileText } from 'lucide-react'
 import CaseStudyModal from '../ui/CaseStudyModal'
 import ArchitecturePlaybookModal from '../ui/ArchitecturePlaybookModal'
 
@@ -8,15 +8,16 @@ const caseStudies = [
     id: 'scath',
     client: 'Scath Financial Inc.',
     badge: '01 // CLIENT PLATFORM',
-    eyebrow: 'FINTECH · MOBILE & PAYMENT SWITCH RAILS',
-    title: 'Scath — Digital Banking & Mobile Wallet Platform',
-    hook: 'High-concurrency mobile wallet and multi-rail payment switch engineered to eliminate settlement latency and double-debit reconciliation disputes.',
-    metrics: [
-      { value: '0.42s', label: 'P99 Settlement' },
-      { value: '99.98%', label: 'Switch Uptime' },
-      { value: '-38%', label: 'Drop-Off Rate' },
+    eyebrow: 'MOBILE BANKING & PAYMENTS',
+    title: 'Scath: Digital Banking & Mobile Wallet',
+    hook: 'A fast, reliable mobile wallet built for everyday transfers, bill payments, and card management across iOS and Android.',
+    highlights: [
+      'Instant peer-to-peer transfers and bill payments',
+      'Biometric security and real-time transaction alerts',
+      'Built-in failover across payment providers for reliability',
     ],
     image: '/case-studies/scath.jpg',
+    screenAspect: 'aspect-[9/16]',
     canvasBg: 'bg-[#EEF2FF]',
     borderColor: 'border-[#D9E2FF]',
     stack: ['React Native', 'Expo', 'Go & Node.js', 'Redis', 'PostgreSQL'],
@@ -24,16 +25,17 @@ const caseStudies = [
   {
     id: 'deftaro',
     client: 'Proprietary Lab Venture (AtlabX)',
-    badge: '02 // IN-HOUSE LAB VENTURE',
-    eyebrow: 'RETAIL SYSTEMS · LOCAL-FIRST & OFFLINE POS',
-    title: 'Deftaro — Retail Operations, Inventory & Offline POS Engine',
-    hook: 'Offline-first retail operating system and checkout engine with embedded SQLite persistence for uninterrupted merchant sales during power and network outages.',
-    metrics: [
-      { value: '< 450ms', label: 'Barcode Scan' },
-      { value: '100%', label: 'Offline Durability' },
-      { value: '0.00%', label: 'Stock Drift' },
+    badge: '02 // IN-HOUSE PRODUCT',
+    eyebrow: 'RETAIL & OFFLINE POS',
+    title: 'Deftaro: Retail Inventory & Offline POS',
+    hook: 'An offline-first point-of-sale and inventory app that keeps retail stores selling even when power or internet drops.',
+    highlights: [
+      'Full checkout and stock tracking without internet access',
+      'Fast camera barcode scanning and WhatsApp/SMS receipts',
+      'Automatic cloud sync once connectivity returns',
     ],
-    image: '/case-studies/deftaro.png',
+    image: '/case-studies/deftaro.jpg',
+    screenAspect: 'aspect-[9/16]',
     canvasBg: 'bg-[#F4F4F5]',
     borderColor: 'border-[#E4E4E7]',
     stack: ['React Native', 'Expo', 'SQLite', 'Node.js', 'PostgreSQL'],
@@ -42,15 +44,16 @@ const caseStudies = [
     id: 'eimaan-maison',
     client: 'Eimaan Maison Atelier',
     badge: '03 // CLIENT FLAGSHIP',
-    eyebrow: 'LUXURY COMMERCE · HEADLESS STOREFRONT',
-    title: 'Eimaan Maison — Luxury Skincare & Fragrance Storefront',
-    hook: 'Headless luxury storefront engineered with 60fps micro-interactions, edge CDN caching, and sub-second multi-currency checkout.',
-    metrics: [
-      { value: '+340%', label: 'Mobile Conversion' },
-      { value: '60 FPS', label: 'Micro-Interactions' },
-      { value: '< 1.0s', label: 'Cart Init' },
+    eyebrow: 'E-COMMERCE & BRAND STOREFRONT',
+    title: 'Eimaan Maison: Luxury Skincare & Fragrance Store',
+    hook: 'A custom online storefront designed to bring an editorial, high-end in-store shopping experience to mobile and web.',
+    highlights: [
+      'Fast page loads and smooth browsing on any device',
+      'Multi-currency checkout via Stripe and WhatsApp ordering',
+      'Interactive scent discovery flow tailored for shoppers',
     ],
     image: '/case-studies/eimaan-maison.jpg',
+    screenAspect: 'aspect-[9/20]',
     canvasBg: 'bg-[#FAF5EF]',
     borderColor: 'border-[#EFE7DC]',
     stack: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'Stripe'],
@@ -83,7 +86,7 @@ export const CaseStudies = () => {
             Proof of execution. Real systems shipped.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#525252] leading-relaxed font-normal">
-            We don't rely on generic mockups or unbacked claims. Every project represents production-grade architecture deployed to commercial environments.
+            Production mobile, web, and commerce systems we've designed and shipped.
           </p>
         </div>
 
@@ -122,7 +125,7 @@ export const CaseStudies = () => {
                       </div>
                       
                       {/* High-Res Screen with Standardized Aspect Ratio */}
-                      <div className="rounded-[28px] overflow-hidden bg-neutral-950 aspect-[9/18] w-full flex items-center justify-center">
+                      <div className={`rounded-[28px] overflow-hidden bg-neutral-950 ${study.screenAspect} w-full flex items-center justify-center`}>
                         <img
                           src={study.image}
                           alt={study.title}
@@ -160,19 +163,15 @@ export const CaseStudies = () => {
                     {study.hook}
                   </p>
 
-                  {/* 2-3 Big Metrics Stat Strip */}
-                  <div className="grid grid-cols-3 gap-3 my-6 py-4 border-y border-neutral-200/80">
-                    {study.metrics.map((m, idx) => (
-                      <div key={idx}>
-                        <span className="font-mono text-lg sm:text-xl font-bold text-[#0A0A0A] block">
-                          {m.value}
-                        </span>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 block mt-0.5">
-                          {m.label}
-                        </span>
-                      </div>
+                  {/* Plain-English Outcome Highlights */}
+                  <ul className="space-y-2.5 my-6 py-5 border-y border-neutral-200/80">
+                    {study.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700">
+                        <Check size={15} className="text-[#059669] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   {/* Tech Stack Pills */}
                   <div className="flex flex-wrap items-center gap-1.5 mb-6">
@@ -211,7 +210,7 @@ export const CaseStudies = () => {
               Have a project in mind?
             </h3>
             <p className="text-sm text-zinc-400 mt-1.5 max-w-lg leading-relaxed">
-              Book a quick 15-minute call to talk through your product, or browse our build playbook.
+              Send us a quick brief or message us on WhatsApp to discuss your product, or browse our build playbook.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-5 shrink-0">
@@ -219,7 +218,7 @@ export const CaseStudies = () => {
               onClick={() => handleScroll('#contact')}
               className="px-5 py-3 rounded-xl bg-white text-[#0A0A0A] font-semibold text-sm hover:bg-neutral-100 transition-colors flex items-center gap-2 cursor-pointer active:scale-[0.98]"
             >
-              <span>Book a 15-Min Call</span>
+              <span>Send a Project Brief</span>
               <ArrowRight size={15} />
             </button>
             <button

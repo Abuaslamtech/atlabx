@@ -1,23 +1,21 @@
-import React from 'react'
-
 const capabilities = [
   {
     number: '01',
-    title: 'Fintech & Payment Products',
-    description:
-      'Digital wallets, payment flows, and financial tools built for speed, security, and reliable transaction handling.',
-  },
-  {
-    number: '02',
     title: 'Mobile Apps (iOS & Android)',
     description:
       'Cross-platform mobile apps that feel fast and responsive, work reliably offline, and ship cleanly to both app stores.',
   },
   {
-    number: '03',
+    number: '02',
     title: 'Web Platforms & SaaS',
     description:
-      'Customer-facing web apps, internal dashboards, and backend APIs designed to grow smoothly as your user base scales.',
+      'Customer-facing web apps, internal dashboards, and SaaS products designed to grow smoothly as your user base scales.',
+  },
+  {
+    number: '03',
+    title: 'Backend Systems & APIs',
+    description:
+      'Scalable APIs, data pipelines, and transactional backends built for speed, security, and reliable operation under load.',
   },
   {
     number: '04',
@@ -36,7 +34,7 @@ export const Services = () => {
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
             <span className="font-mono text-xs font-semibold tracking-widest uppercase text-neutral-500 block mb-3">
-              02 / Capabilities
+              [ 02 / Capabilities ]
             </span>
             <h2 className="text-3xl sm:text-5xl font-bold text-[#0A0A0A] tracking-[-0.03em] leading-tight">
               What we build.

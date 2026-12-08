@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from 'react'
-import { X, CheckCircle2, FileText, Download, ShieldCheck, Database, GitBranch, ArrowRight } from 'lucide-react'
-import Button from './Button'
+import { useEffect, useState } from 'react'
+import { X, CheckCircle2, Download, ShieldCheck, Database, GitBranch, ArrowRight } from 'lucide-react'
+
+const API_BASE = import.meta.env.VITE_API_URL || ''
 
 export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
   const [downloadRequested, setDownloadRequested] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [email, setEmail] = useState('')
 
   useEffect(() => {
@@ -18,23 +21,47 @@ export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
     }
   }, [onClose])
 
-  const handleDownload = (e) => {
+  const handleDownload = async (e) => {
     e.preventDefault()
     if (!email) return
-    setDownloadRequested(true)
+    setLoading(true)
+    setError('')
+
+    try {
+      const res = await fetch(`${API_BASE}/api/playbook`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        const msg = Array.isArray(data.message) ? data.message[0] : data.message || data.error
+        throw new Error(msg || 'Unable to send playbook right now.')
+      }
+      setDownloadRequested(true)
+    } catch (err) {
+      setError(err.message || 'Unable to send playbook right now. Please email hello@atlabx.com.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby="playbook-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/70 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] bg-[#0A0A0A] text-white rounded-3xl shadow-2xl overflow-y-auto border border-white/15 p-6 sm:p-10"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-[#0A0A0A] text-white rounded-3xl shadow-2xl overflow-hidden border border-white/15 flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
+        <div
+          className="overflow-y-auto p-6 sm:p-10"
+          style={{ scrollbarColor: '#3F3F46 transparent', scrollbarWidth: 'thin' }}
+        >
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -53,7 +80,7 @@ export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
         </div>
 
         {/* Title */}
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+        <h2 id="playbook-modal-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
           AtlabX Architecture Playbook & Sample Technical Scope
         </h2>
 
@@ -117,22 +144,33 @@ export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleDownload} className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter work email (e.g. cto@company.com)"
-                className="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/20 text-white placeholder-neutral-400 text-sm focus:outline-none focus:border-white transition-colors"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 rounded-xl bg-white text-[#0A0A0A] font-semibold text-sm hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98]"
-              >
-                <Download size={15} />
-                <span>Get Full Playbook PDF</span>
-              </button>
+            <form onSubmit={handleDownload} className="space-y-3">
+              {error && (
+                <div role="alert" className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
+                  {error}
+                </div>
+              )}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setError('')
+                    setEmail(e.target.value)
+                  }}
+                  placeholder="Enter work email (e.g. name@company.com)"
+                  className="flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border border-white/20 text-white placeholder-neutral-400 text-sm focus:outline-none focus:border-white transition-colors"
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="px-6 py-3 rounded-xl bg-white text-[#0A0A0A] font-semibold text-sm hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98] disabled:opacity-50"
+                >
+                  <Download size={15} />
+                  <span>{loading ? 'Sending…' : 'Email Playbook Summary'}</span>
+                </button>
+              </div>
             </form>
           )}
           <p className="text-center font-mono text-[11px] text-neutral-400 mt-3">
@@ -142,7 +180,7 @@ export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
 
         {/* Modal Secondary CTA */}
         <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between flex-wrap gap-4 text-xs text-neutral-400">
-          <span>Ready for a real technical scoping call?</span>
+          <span>Ready to scope your build?</span>
           <button
             onClick={() => {
               onClose()
@@ -150,9 +188,10 @@ export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
             }}
             className="text-white font-semibold hover:text-[#0052FF] transition-colors inline-flex items-center gap-1 cursor-pointer"
           >
-            <span>Book a 15-minute call directly</span>
+            <span>Send a project brief directly</span>
             <ArrowRight size={13} />
           </button>
+        </div>
         </div>
       </div>
     </div>

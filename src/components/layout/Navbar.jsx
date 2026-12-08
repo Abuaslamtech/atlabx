@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react'
-import { Menu, X, ArrowUpRight, Calendar } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Menu, X, ArrowRight } from 'lucide-react'
 import Button from '../ui/Button'
 
 const navLinks = [
@@ -10,18 +11,20 @@ const navLinks = [
 ]
 
 export const Logo = () => (
-  <a href="#" className="flex items-center group py-1" aria-label="AtlabX home">
+  <Link to="/" className="flex items-center group py-1" aria-label="AtlabX home">
     <img
       src="/atlabx-logo-horizontal-black.svg"
-      alt="AtlabX — Senior Software & Fintech Studio"
+      alt="AtlabX | Senior Software Engineering Studio"
       className="h-7 w-auto transition-opacity duration-200 group-hover:opacity-80"
     />
-  </a>
+  </Link>
 )
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -32,6 +35,10 @@ const Navbar = () => {
   const handleNavClick = (e, href) => {
     e.preventDefault()
     setMenuOpen(false)
+    if (location.pathname !== '/') {
+      navigate(`/${href}`)
+      return
+    }
     const target = document.querySelector(href)
     if (target) {
       const offset = 76
@@ -78,8 +85,8 @@ const Navbar = () => {
                 size="sm"
                 className="gap-2 text-xs font-semibold px-4 py-2"
               >
-                <Calendar size={13} className="text-neutral-400" />
-                <span>Book a Call</span>
+                <span>Start a Project</span>
+                <ArrowRight size={13} className="text-neutral-400" />
               </Button>
             </div>
           </div>
@@ -118,8 +125,8 @@ const Navbar = () => {
               size="md"
               className="w-full justify-center gap-2"
             >
-              <Calendar size={15} />
-              <span>Book a 15-Min Architecture Call</span>
+              <span>Start a Project</span>
+              <ArrowRight size={15} />
             </Button>
           </div>
         </div>

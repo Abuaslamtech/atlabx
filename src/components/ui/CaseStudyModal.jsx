@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from 'react'
-import { X, CheckCircle2, ArrowRight, ShieldCheck, Zap, Layers, GitBranch, Terminal, Server } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { X, CheckCircle2 } from 'lucide-react'
 import Button from './Button'
 
 const modalData = {
   scath: {
-    title: 'Scath — Digital Banking & Mobile Wallet Platform',
+    title: 'Scath: Digital Banking & Mobile Wallet Platform',
     category: 'Fintech & Mobile Banking',
     client: 'Scath Financial Inc.',
-    metric: '0.42s Median P99 Settlement · -38% Drop-Off · 99.98% Switch Availability',
+    metric: 'Sub-500ms Settlement · Multi-Rail Failover · iOS & Android',
     executiveSummary:
-      'Engineered a high-concurrency mobile banking application and multi-rail payment routing switch designed to handle high-frequency peer-to-peer transfers, biometric authorization, and dynamic bill payments with zero downtime.',
+      'Engineered a high-concurrency mobile banking application and multi-rail payment routing switch designed to handle peer-to-peer transfers, biometric authorization, and bill payments reliably.',
     problem:
-      'The client was relying on legacy payment switches that suffered 3–5 second latency spikes during peak transaction hours, leading to a 42% user abandonment rate, frequent double-debit reconciliation disputes, and high support overhead.',
+      'Legacy payment switches suffered multi-second latency spikes during peak hours, causing user drop-offs, reconciliation disputes, and high support overhead.',
     architecturalSolution: [
       'Engineered an idempotent transaction routing pipeline that verifies ledger locks in memory via Redis before committing to PostgreSQL.',
       'Implemented biometric hardware authentication (FaceID / Fingerprint) with cryptographic payload signing on device before API transmission.',
@@ -36,19 +36,19 @@ const modalData = {
       },
     ],
     technicalHighlights: [
-      { label: 'P99 Transaction Latency', value: '0.42s' },
-      { label: 'Checkout Abandonment', value: '-38%' },
-      { label: 'Switch Availability', value: '99.98%' },
-      { label: 'Settled Transfers', value: '250,000+' },
+      { label: 'Settlement Target', value: 'Sub-500ms' },
+      { label: 'Switch Routing', value: 'Multi-Rail' },
+      { label: 'Security', value: 'Biometric + Signed' },
+      { label: 'Platforms', value: 'iOS & Android' },
     ],
-    stack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Tailwind CSS'],
+    stack: ['React Native', 'Expo', 'TypeScript', 'Go & Node.js', 'PostgreSQL', 'Redis'],
     liveStatus: 'Active Commercial Production · iOS & Android',
   },
   deftaro: {
-    title: 'Deftaro — Retail Operations, Inventory & Offline POS Engine',
+    title: 'Deftaro: Retail Operations, Inventory & Offline POS Engine',
     category: 'Proprietary Lab Venture (AtlabX)',
     client: 'In-House Product Lab',
-    metric: '< 450ms Barcode Checkout · 100% Local-First Durability · 0.00% Stock Drift',
+    metric: 'Offline-First SQLite · Instant Barcode Checkout · Auto Cloud Sync',
     executiveSummary:
       'A proprietary local-first retail operating system and point-of-sale platform built to solve frequent power and internet instability for high-throughput merchants in emerging markets.',
     problem:
@@ -77,23 +77,23 @@ const modalData = {
       },
     ],
     technicalHighlights: [
-      { label: 'Barcode Scan-to-Cart', value: '< 450ms' },
-      { label: 'Offline Durability', value: '100% Local-First' },
-      { label: 'Stock Reconciliation Drift', value: '0.00%' },
-      { label: 'Background Cloud Sync', value: '< 1.2s on reconnect' },
+      { label: 'Local Storage', value: 'Embedded SQLite' },
+      { label: 'Checkout Mode', value: 'Offline-First' },
+      { label: 'Sync Engine', value: 'Delta Reconcile' },
+      { label: 'Receipts', value: 'SMS & WhatsApp' },
     ],
     stack: ['React Native', 'Expo', 'SQLite', 'TypeScript', 'Node.js', 'PostgreSQL', 'NativeWind'],
     liveStatus: 'Private Beta / Commercial Pilot Deployment',
   },
   'eimaan-maison': {
-    title: 'Eimaan Maison — Luxury Skincare & Fragrance Storefront',
+    title: 'Eimaan Maison: Luxury Skincare & Fragrance Storefront',
     category: 'Luxury Commerce & Digital Flagship',
     client: 'Eimaan Maison Atelier',
-    metric: '+340% Mobile Conversion · 60 FPS Micro-Interactions · < 1s Cart Initialization',
+    metric: 'Headless Next.js · 60 FPS Micro-Interactions · Multi-Currency Checkout',
     executiveSummary:
-      'Designed and engineered a custom headless digital storefront for a luxury perfume atelier, combining editorial brand aesthetics with lightning-fast mobile commerce performance.',
+      'Designed and engineered a custom headless digital storefront for a luxury perfume atelier, combining editorial brand aesthetics with fast mobile commerce performance.',
     problem:
-      'The client was using a slow, generic e-commerce template with poor mobile performance, 4.2s First Contentful Paint, high bounce rates, and a disconnect between their physical luxury in-store experience and digital presence.',
+      'The client was using a slow, generic e-commerce template with sluggish mobile page loads, high bounce rates, and a disconnect between their physical in-store experience and digital presence.',
     architecturalSolution: [
       'Engineered a custom headless Next.js storefront utilizing edge CDN caching and responsive multi-tier image transcoding.',
       'Designed fluid spring-physics transitions (Framer Motion) constrained to GPU compositor properties for rock-solid 60fps navigation.',
@@ -118,10 +118,10 @@ const modalData = {
       },
     ],
     technicalHighlights: [
-      { label: 'Mobile Conversion Lift', value: '+340%' },
-      { label: 'Animation Budget', value: '60 FPS stable' },
-      { label: 'First Contentful Paint', value: '0.7s global' },
-      { label: 'Cart Initialization', value: '< 1s' },
+      { label: 'Architecture', value: 'Headless Next.js' },
+      { label: 'Animation Budget', value: '60 FPS' },
+      { label: 'Checkout', value: 'Multi-Currency' },
+      { label: 'Caching', value: 'Edge CDN' },
     ],
     stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Stripe'],
     liveStatus: 'Active Production Flagship Storefront',
@@ -150,13 +150,15 @@ export const CaseStudyModal = ({ studyId, onClose }) => {
     <div
       role="dialog"
       aria-modal="true"
+      aria-labelledby="case-study-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/70 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-y-auto border border-neutral-200 text-[#0A0A0A] p-6 sm:p-10"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-200 text-[#0A0A0A] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="overflow-y-auto p-6 sm:p-10" style={{ scrollbarWidth: 'thin' }}>
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -176,7 +178,7 @@ export const CaseStudyModal = ({ studyId, onClose }) => {
         </div>
 
         {/* Title */}
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0A]">
+        <h2 id="case-study-modal-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0A]">
           {data.title}
         </h2>
 
@@ -365,6 +367,7 @@ export const CaseStudyModal = ({ studyId, onClose }) => {
           </Button>
         </div>
 
+        </div>
       </div>
     </div>
   )

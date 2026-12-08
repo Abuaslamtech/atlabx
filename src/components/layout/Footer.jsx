@@ -1,4 +1,4 @@
-import React from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Linkedin, Github, Mail, MessageSquare, ArrowUpRight } from 'lucide-react'
 
 const quickLinks = [
@@ -6,19 +6,28 @@ const quickLinks = [
   { label: 'Capabilities',   href: '#capabilities' },
   { label: 'Architecture',   href: '#architecture' },
   { label: 'Methodology',    href: '#methodology' },
-  { label: 'Scope a Build',  href: '#contact' },
+  { label: 'Contact',        href: '#contact' },
 ]
 
+const linkedInUrl = import.meta.env.VITE_LINKEDIN_URL
+
 const socialLinks = [
-  { icon: Github,        href: 'https://github.com/abuaslam', label: 'GitHub' },
-  { icon: Linkedin,      href: 'https://www.linkedin.com/',   label: 'LinkedIn' },
-  { icon: MessageSquare, href: 'https://wa.me/2347035974746', label: 'WhatsApp' },
+  { icon: Github,        href: 'https://github.com/abuaslamtech', label: 'GitHub' },
+  ...(linkedInUrl ? [{ icon: Linkedin, href: linkedInUrl, label: 'LinkedIn' }] : []),
+  { icon: MessageSquare, href: 'https://wa.me/2347012621296', label: 'WhatsApp' },
   { icon: Mail,          href: 'mailto:hello@atlabx.com',     label: 'Email' },
 ]
 
 export const Footer = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
+
   const handleNavClick = (e, href) => {
     e.preventDefault()
+    if (location.pathname !== '/') {
+      navigate(`/${href}`)
+      return
+    }
     const target = document.querySelector(href)
     if (target) {
       const offset = 76
@@ -34,16 +43,16 @@ export const Footer = () => {
           
           {/* Brand Info */}
           <div className="md:col-span-5">
-            <a href="#" className="inline-block py-1 group" aria-label="AtlabX home">
+            <Link to="/" className="inline-block py-1 group" aria-label="AtlabX home">
               <img
                 src="/atlabx-logo-horizontal-white.svg"
-                alt="AtlabX — Senior Software & Fintech Studio"
+                alt="AtlabX | Senior Software Engineering Studio"
                 className="h-7 w-auto transition-opacity duration-200 group-hover:opacity-85"
               />
-            </a>
+            </Link>
             
             <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-sm font-normal">
-              Senior engineering studio partnering with founders and technical leaders globally to architect payment systems, ship mobile platforms, and scale high-reliability software.
+              Senior engineering studio partnering with founders and technical leaders globally to design, build, and scale mobile apps, web platforms, and reliable software.
             </p>
 
             <div className="mt-6 flex items-center gap-2.5">
@@ -85,7 +94,7 @@ export const Footer = () => {
           {/* Direct Communication */}
           <div className="md:col-span-4">
             <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-300 mb-4 font-semibold">
-              Direct Channels
+              Studio
             </h4>
             <ul className="space-y-3 text-sm text-zinc-300">
               <li>
@@ -99,20 +108,20 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="https://wa.me/2347035974746"
+                  href="https://wa.me/2347012621296"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-zinc-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
                 >
-                  <span>+234 703 597 4746 (WhatsApp)</span>
+                  <span>+234 701 262 1296</span>
                   <ArrowUpRight size={13} className="text-zinc-400" />
                 </a>
               </li>
               <li className="text-xs text-zinc-400 pt-1 font-mono">
-                Zaria, NG · Global Remote Delivery (WAT / UTC+1)
+                Zaria, NG · WAT (UTC+1)
               </li>
               <li className="text-xs text-zinc-400 font-mono">
-                International Invoicing: USD · GBP · EUR · 100% IP Transfer
+                USD · GBP · EUR · 100% IP Transfer
               </li>
             </ul>
           </div>
@@ -121,10 +130,16 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-          <span>&copy; {new Date().getFullYear()} Abuaslam Tech Lab (operating as AtlabX). All rights reserved.</span>
-          <span className="font-mono text-[11px] text-zinc-300">
-            Senior Software & Fintech Engineering Studio
-          </span>
+          <span>&copy; {new Date().getFullYear()} Abuaslam Tech Lab (AtlabX). All rights reserved.</span>
+          <div className="flex items-center gap-4 font-mono text-[11px] text-zinc-300">
+            <Link to="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-zinc-600">·</span>
+            <Link to="/terms" className="hover:text-white transition-colors">
+              Terms of Service
+            </Link>
+          </div>
         </div>
 
       </div>
