@@ -88,6 +88,11 @@ export const Footer = () => {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link to="/work" className="hover:text-white transition-colors">
+                  All Projects
+                </Link>
+              </li>
             </ul>
           </div>
 
