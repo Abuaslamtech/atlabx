@@ -1,4 +1,6 @@
-import LegalPageLayout from '../components/layout/LegalPageLayout'
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import LegalPageLayout from '../components/layout/LegalPageLayout.astro'
 
 const termsSections = [
   {
@@ -18,13 +20,16 @@ const termsSections = [
     body: 'For legal, billing, or contractual inquiries, contact hello@atlabx.com.',
   },
 ]
+---
 
-const TermsPage = () => (
+<BaseLayout
+  title="Terms of Service | AtlabX"
+  description="Terms of Service for Abuaslam Tech Lab (AtlabX), covering website use, client engagements, and 100% IP ownership."
+  canonicalPath="/terms"
+>
   <LegalPageLayout
     title="Terms of Service"
     updated="Effective December 2026"
     sections={termsSections}
   />
-)
-
-export default TermsPage
+</BaseLayout>

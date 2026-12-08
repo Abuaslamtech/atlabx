@@ -1,0 +1,64 @@
+---
+const capabilities = [
+  {
+    number: '01',
+    title: 'Mobile Apps (iOS & Android)',
+    description:
+      'Cross-platform mobile apps that feel fast and responsive, work reliably offline, and ship cleanly to both app stores.',
+  },
+  {
+    number: '02',
+    title: 'Web Platforms & SaaS',
+    description:
+      'Customer-facing web apps, internal dashboards, and SaaS products designed to grow smoothly as your user base scales.',
+  },
+  {
+    number: '03',
+    title: 'Backend Systems & APIs',
+    description:
+      'Scalable APIs, data pipelines, and transactional backends built for speed, security, and reliable operation under load.',
+  },
+  {
+    number: '04',
+    title: 'AI & Workflow Automation',
+    description:
+      'Practical AI features, document processing, and automated background workflows that replace slow manual work.',
+  },
+]
+---
+
+<section id="capabilities" class="scroll-mt-[72px] py-20 md:py-28 bg-[#FAFAFA] border-t border-neutral-200">
+  <div class="container-xl">
+    <!-- Horizontal header -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+      <div>
+        <span class="font-mono text-xs font-semibold tracking-widest uppercase text-neutral-500 block mb-3">
+          [ 02 / Capabilities ]
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-[#0A0A0A] tracking-[-0.03em] leading-tight">
+          What we build.
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-[#525252] leading-relaxed max-w-sm sm:text-right">
+        Scope shaped around what your business needs, not a fixed menu.
+      </p>
+    </div>
+
+    <!-- Hairline-divided list -->
+    <div class="divide-y divide-neutral-200 border-t border-neutral-200">
+      {capabilities.map((item) => (
+        <div class="py-6 grid grid-cols-12 gap-4 sm:gap-8 items-start">
+          <span class="col-span-1 font-mono text-xs font-semibold text-[#0052FF] pt-1">
+            {item.number}
+          </span>
+          <h3 class="col-span-11 sm:col-span-4 text-lg sm:text-xl font-bold text-[#0A0A0A] tracking-tight">
+            {item.title}
+          </h3>
+          <p class="col-start-2 col-span-11 sm:col-start-6 sm:col-span-7 text-sm sm:text-base text-[#525252] leading-relaxed">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

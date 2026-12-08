@@ -1,4 +1,6 @@
-import LegalPageLayout from '../components/layout/LegalPageLayout'
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import LegalPageLayout from '../components/layout/LegalPageLayout.astro'
 
 const privacySections = [
   {
@@ -18,13 +20,16 @@ const privacySections = [
     body: 'You may request access to, correction of, or deletion of your inquiry data at any time by emailing hello@atlabx.com.',
   },
 ]
+---
 
-const PrivacyPage = () => (
+<BaseLayout
+  title="Privacy Policy | AtlabX"
+  description="Privacy Policy for Abuaslam Tech Lab (AtlabX). Learn how inquiry data and confidential project briefs are handled."
+  canonicalPath="/privacy"
+>
   <LegalPageLayout
     title="Privacy Policy"
     updated="Effective December 2026"
     sections={privacySections}
   />
-)
-
-export default PrivacyPage
+</BaseLayout>

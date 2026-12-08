@@ -32,6 +32,7 @@ lerna-debug.log*
 *.sw?
 Thumbs.db
 
-# Vite cache
+# Vite & Astro cache
 .vite/
+.astro/
 *.local

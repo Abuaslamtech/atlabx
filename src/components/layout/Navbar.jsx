@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import Button from '../ui/Button'
 
@@ -11,20 +10,18 @@ const navLinks = [
 ]
 
 export const Logo = () => (
-  <Link to="/" className="flex items-center group py-1" aria-label="AtlabX home">
+  <a href="/" className="flex items-center group py-1" aria-label="AtlabX home">
     <img
       src="/atlabx-logo-horizontal-black.svg"
       alt="AtlabX | Senior Software Engineering Studio"
       className="h-7 w-auto transition-opacity duration-200 group-hover:opacity-80"
     />
-  </Link>
+  </a>
 )
 
-const Navbar = () => {
+const Navbar = ({ currentPath = '/' }) => {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -33,12 +30,12 @@ const Navbar = () => {
   }, [])
 
   const handleNavClick = (e, href) => {
-    e.preventDefault()
     setMenuOpen(false)
-    if (location.pathname !== '/') {
-      navigate(`/${href}`)
+    const isHome = currentPath === '/' || (typeof window !== 'undefined' && window.location.pathname === '/')
+    if (!isHome) {
       return
     }
+    e.preventDefault()
     const target = document.querySelector(href)
     if (target) {
       const offset = 76
@@ -67,7 +64,7 @@ const Navbar = () => {
               {navLinks.map(link => (
                 <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     onClick={e => handleNavClick(e, link.href)}
                     className="text-sm text-neutral-600 hover:text-black transition-colors duration-150 font-medium"
                   >
@@ -79,7 +76,7 @@ const Navbar = () => {
 
             <div className="flex items-center gap-3 pl-4 border-l border-neutral-200">
               <Button
-                href="#contact"
+                href="/#contact"
                 onClick={e => handleNavClick(e, '#contact')}
                 variant="primary"
                 size="sm"
@@ -110,7 +107,7 @@ const Navbar = () => {
           {navLinks.map(link => (
             <a
               key={link.label}
-              href={link.href}
+              href={`/${link.href}`}
               onClick={e => handleNavClick(e, link.href)}
               className="text-base font-medium text-neutral-700 hover:text-black py-1.5 transition-colors border-b border-neutral-100"
             >
@@ -119,7 +116,7 @@ const Navbar = () => {
           ))}
           <div className="pt-2">
             <Button
-              href="#contact"
+              href="/#contact"
               onClick={e => handleNavClick(e, '#contact')}
               variant="primary"
               size="md"

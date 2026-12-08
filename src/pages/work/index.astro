@@ -1,0 +1,278 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { caseStudies } from '../../data/caseStudies.js'
+import { SITE_URL } from '../../data/seo.js'
+
+const categories = ['All', 'Mobile', 'Web & SaaS', 'E-Commerce']
+
+const workSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Selected Work & Case Studies | AtlabX',
+    description:
+      'Production mobile apps, web platforms, retail POS tools, and institutional software engineered and shipped by AtlabX.',
+    url: `${SITE_URL}/work`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: caseStudies.map((study, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: `${SITE_URL}/work/${study.id}`,
+        name: study.title,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/work` },
+    ],
+  },
+]
+---
+
+<BaseLayout
+  title="Selected Work & Case Studies | AtlabX"
+  description="Explore production mobile apps, web platforms, offline-first POS, and institutional software shipped by AtlabX (Abuaslam Tech Lab)."
+  canonicalPath="/work"
+  structuredData={workSchema}
+>
+  <section class="pt-32 pb-24 md:pt-40 md:pb-32 bg-[#FAFAFA] min-h-screen">
+    <div class="container-xl">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 hover:text-[#0A0A0A] transition-colors mb-8"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </svg>
+        <span>Back to Home</span>
+      </a>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-10 border-b border-neutral-200">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold tracking-widest uppercase text-neutral-500 block mb-3">
+            [ Portfolio · {caseStudies.length} Projects ]
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-bold text-[#0A0A0A] tracking-[-0.03em] leading-tight">
+            Systems &amp; products shipped.
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-[#525252] leading-relaxed">
+            Mobile apps, web platforms, retail tools, and institutional software built for real-world operations.
+          </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap items-center gap-2" id="work-filter-bar" role="group" aria-label="Filter projects by category">
+          {categories.map((cat, index) => (
+            <button
+              type="button"
+              data-filter={cat}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              class={`work-filter-btn font-mono text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer ${
+                index === 0
+                  ? 'bg-[#0A0A0A] text-white font-semibold'
+                  : 'bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-400 hover:text-[#0A0A0A]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="work-projects-grid">
+        {caseStudies.map((study) => (
+          <article
+            data-category={study.filterCategory}
+            class="work-project-card rounded-2xl bg-white border border-neutral-200 overflow-hidden flex flex-col justify-between transition-colors hover:border-neutral-400"
+          >
+            {study.image ? (
+              <div class={`${study.canvasBg} border-b border-neutral-200/80 p-6 sm:p-8 flex items-center justify-center relative min-h-[300px]`}>
+                <span class="absolute top-4 left-4 font-mono text-[11px] px-2.5 py-1 rounded-full bg-white/95 text-neutral-800 border border-neutral-200 font-semibold z-10">
+                  {study.badge}
+                </span>
+                {study.frameType === 'desktop' ? (
+                  <div class="w-full max-w-[440px] mt-6 rounded-xl bg-white border border-neutral-200 shadow-lg overflow-hidden">
+                    <div class="h-6 bg-neutral-100 border-b border-neutral-200 px-3 flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+                    </div>
+                    <img
+                      src={study.image}
+                      alt={study.title}
+                      class="w-full h-auto block"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div class="w-[160px] rounded-[26px] p-1.5 bg-neutral-900 border border-neutral-800 shadow-lg">
+                    <div class={`rounded-[20px] overflow-hidden bg-neutral-950 ${study.screenAspect} w-full`}>
+                      <img
+                        src={study.image}
+                        alt={study.title}
+                        class="w-full h-full object-cover object-top"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div class={`${study.canvasBg || 'bg-[#F4F4F5]'} border-b border-neutral-200/80 p-6 sm:p-8 flex items-center justify-center relative min-h-[300px]`}>
+                <span class="absolute top-4 left-4 font-mono text-[11px] px-2.5 py-1 rounded-full bg-white/95 text-neutral-800 border border-neutral-200 font-semibold">
+                  {study.badge}
+                </span>
+                <div class="w-full max-w-[440px] mt-6 rounded-xl bg-white border border-neutral-200 shadow-lg overflow-hidden">
+                  <div class="h-6 bg-neutral-100 border-b border-neutral-200 px-3 flex items-center justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+                      <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-emerald-700 font-medium">
+                      {study.liveStatus}
+                    </span>
+                  </div>
+                  <div class="p-4 space-y-2">
+                    {study.diagramSteps.map((step) => (
+                      <div class="px-3 py-2 rounded-lg bg-[#FAFAFA] border border-neutral-200/80 flex items-center gap-3">
+                        <span class="font-mono text-[11px] font-bold text-[#0052FF] shrink-0">
+                          {step.step}
+                        </span>
+                        <div class="min-w-0">
+                          <span class="text-xs font-semibold text-[#0A0A0A] block truncate">
+                            {step.node}
+                          </span>
+                          <span class="text-[11px] text-[#525252] block truncate">
+                            {step.role}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <!-- Content -->
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0052FF] block mb-2">
+                  {study.eyebrow}
+                </span>
+                <h2 class="text-xl sm:text-2xl font-bold text-[#0A0A0A] tracking-tight">
+                  {study.title}
+                </h2>
+                <p class="mt-2.5 text-sm text-[#525252] leading-relaxed">
+                  {study.hook}
+                </p>
+
+                <ul class="space-y-2 my-5 py-4 border-y border-neutral-200/80">
+                  {study.highlights.map((item) => (
+                    <li class="flex items-start gap-2 text-xs sm:text-sm text-neutral-700">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[#059669] shrink-0 mt-0.5" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  {study.stack.map((tech) => (
+                    <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200/60">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                  <a
+                    href={`/work/${study.id}`}
+                    class="group inline-flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] hover:text-[#0052FF] transition-colors"
+                  >
+                    <span>Read Case Study</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+
+                  {study.links?.map((item) => (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-xs font-mono text-neutral-500 hover:text-[#0A0A0A] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="mt-16 p-7 sm:p-10 rounded-2xl bg-[#09090B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
+            Need something similar built?
+          </h2>
+          <p class="text-sm text-zinc-400 mt-1">
+            Tell us what you are building and get direct feedback from a senior engineer.
+          </p>
+        </div>
+        <a
+          href="/#contact"
+          class="px-5 py-3 rounded-xl bg-white text-[#09090B] font-semibold text-sm hover:bg-neutral-100 transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+        >
+          <span>Start a Project</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('.work-filter-btn')
+    const cards = document.querySelectorAll('.work-project-card')
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter')
+        buttons.forEach((b) => {
+          const isActive = b === btn
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false')
+          b.className = isActive
+            ? 'work-filter-btn font-mono text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer bg-[#0A0A0A] text-white font-semibold'
+            : 'work-filter-btn font-mono text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-400 hover:text-[#0A0A0A]'
+        })
+
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category')
+          const show = selected === 'All' || category === selected
+          card.classList.toggle('hidden', !show)
+        })
+      })
+    })
+  </script>
+</BaseLayout>

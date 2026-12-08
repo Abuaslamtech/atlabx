@@ -1,0 +1,78 @@
+# AtlabX (Abuaslam Tech Lab) — Full Technical Profile
+
+> AtlabX is a senior software engineering studio partnering with startups, founders, and institutions globally to design, build, and scale mobile apps, web platforms, SaaS products, e-commerce storefronts, and reliable backend systems.
+
+## Studio Facts
+
+- Legal Entity: Abuaslam Tech Lab (operating as AtlabX)
+- Website: https://atlabx.com
+- Contact Email: hello@atlabx.com
+- WhatsApp: +234 701 262 1296 (https://wa.me/2347012621296)
+- GitHub: https://github.com/abuaslamtech
+- Timezone: WAT (UTC+1) with daily overlap for UK/EU and US East teams
+- Ownership & Security: 100% IP transfer, Day-1 GitHub repository access, mutual NDA on request
+- Currencies Accepted: USD, GBP, EUR
+
+## Capabilities
+
+1. **Mobile Apps (iOS & Android)**: Cross-platform React Native & Expo apps that feel fast and responsive, work reliably offline (SQLite / local-first), and ship cleanly to Google Play and Apple App Store.
+2. **Web Platforms & SaaS**: Customer-facing web apps, internal admin/parent/operations dashboards, and scalable SaaS products using React, Next.js, and Astro.
+3. **Backend Systems & APIs**: Scalable APIs, data pipelines, and transactional backends in Node.js, Go, PostgreSQL, and Redis built for strict data integrity, idempotent retries, and sub-second latency.
+4. **AI & Workflow Automation**: Practical AI features, document processing, and automated background workflows that replace slow manual operations.
+
+## Engineering Standards
+
+- **Data Integrity & Reliability**: Strict transaction locking, idempotent retries, and clear audit logs so critical state stays accurate under concurrent load or network timeouts.
+- **Offline-Ready Mobile & Edge**: Local-first storage on device so critical workflows keep running when cellular or power drops, syncing cleanly once connectivity returns.
+- **Clean Releases & Ownership**: Typed APIs, automated checks, and staged deployments, with direct senior engineering ownership and full repository access from day one.
+
+## Delivery Process
+
+1. **Scope & Architecture**: Align on product scope, data models, and delivery milestones before writing code.
+2. **Weekly Sprints**: Clean, modular builds with staging previews every week.
+3. **Launch & Hardening**: Production deployment, security review, monitoring, and zero-downtime release.
+4. **Ongoing Support**: Post-launch maintenance, performance tuning, and new feature iterations.
+
+## Shipped Case Studies
+
+### 1. Scath: Digital Banking & Mobile Wallet
+- URL: https://atlabx.com/work/scath
+- Live Links: Google Play (`https://play.google.com/store/apps/details?id=com.scath.app&hl=en`), App Store (`https://apps.apple.com/us/app/scath/id6799537292`)
+- Stack: React Native, Expo, Go & Node.js, Redis, PostgreSQL
+- Highlights: Sub-500ms settlement target, Redis distributed locking + PostgreSQL ACID double-entry ledger, device-level biometric payload signing, multi-rail payment switch failover (<200ms).
+
+### 2. Deftaro: Retail Inventory & Offline POS
+- URL: https://atlabx.com/work/deftaro
+- Live Link: https://deftaro.atlabx.com
+- Stack: React Native, Expo, SQLite, Node.js, PostgreSQL
+- Highlights: Proprietary AtlabX venture. True local-first offline POS with embedded SQLite write-ahead log, CRDT delta sync, sub-450ms camera barcode scanning, and SMS/WhatsApp receipts.
+
+### 3. Eimaan Maison: Luxury Skincare & Fragrance Store
+- URL: https://atlabx.com/work/eimaan-maison
+- Live Link: https://eimaanmaison.atlabx.com
+- Stack: Next.js, React, Tailwind CSS, Framer Motion, Stripe
+- Highlights: Custom headless Next.js storefront with edge CDN caching (<80ms TTFB), 60fps GPU-composited micro-interactions, and multi-currency Stripe + WhatsApp checkout.
+
+### 4. AsDataPro: VTU & Utility Payments Platform
+- URL: https://atlabx.com/work/asdatapro
+- Live Link: https://asdatapro.com
+- Stack: React Native, Expo, React, Node.js, PostgreSQL
+- Highlights: Unified web and Android VTU platform for mobile data, airtime, and utility bills with automated virtual account funding and webhook reconciliation.
+
+### 5. An-Najihun Model Academy: Complete School Suite
+- URL: https://atlabx.com/work/annajihoon
+- Live Link: https://annajihoonmodelacademy.com
+- Stack: React, React Native, Node.js, PostgreSQL
+- Highlights: End-to-end school operating system uniting the public website, admin & parent web portals, and dedicated mobile apps for parents and teaching staff.
+
+### 6. SIWESDESK: University SIWES Management System
+- URL: https://atlabx.com/work/siwesdesk
+- Client: Al-Hikmah University, Ilorin
+- Stack: React, Node.js, PostgreSQL
+- Highlights: Automates student SIWES onboarding, orientation and supervisor scoring, weighted grade calculations, and standardized department/ICT result exports.
+
+## Frequently Asked Questions
+
+- **What does AtlabX build?** Custom mobile apps (iOS & Android), web platforms and SaaS products, scalable backend APIs, e-commerce storefronts, and practical AI workflow automations.
+- **Do clients receive full source code and IP ownership?** Yes—day-1 GitHub repository access and 100% IP transfer upon completion, with mutual NDAs on request.
+- **How can I start a project with AtlabX?** Submit a brief at https://atlabx.com/#contact, email hello@atlabx.com, or message +234 701 262 1296 on WhatsApp. A senior engineer replies within one business day.

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { X, CheckCircle2, Download, ShieldCheck, Database, GitBranch, ArrowRight } from 'lucide-react'
 
-const API_BASE = import.meta.env.VITE_API_URL || ''
+const API_BASE = import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || ''
 
 export const ArchitecturePlaybookModal = ({ onClose, onBookCall }) => {
   const [downloadRequested, setDownloadRequested] = useState(false)

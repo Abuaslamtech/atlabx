@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2, MessageSquare, Mail } from 'lucide-react'
 
-const API_BASE = import.meta.env.VITE_API_URL || ''
+const API_BASE = import.meta.env.PUBLIC_API_URL || import.meta.env.VITE_API_URL || ''
 
 export const Contact = () => {
   const [submitted, setSubmitted] = useState(false)
@@ -42,7 +42,7 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      className="py-20 md:py-28 bg-[#09090B] text-white border-t border-white/[0.08] relative overflow-hidden"
+      className="scroll-mt-[72px] py-20 md:py-28 bg-[#09090B] text-white border-t border-white/[0.08] relative overflow-hidden"
     >
       {/* Subtle architectural grid matching Engineering Standards */}
       <div

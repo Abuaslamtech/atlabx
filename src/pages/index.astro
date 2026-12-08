@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+import CaseStudies from '../components/sections/CaseStudies.astro'
+import Services from '../components/sections/Services.astro'
+import ArchitectureProof from '../components/sections/ArchitectureProof.astro'
+import Process from '../components/sections/Process.astro'
+import Faq from '../components/sections/Faq.astro'
+import Contact from '../components/sections/Contact.jsx'
+import { faqSchema } from '../data/seo.js'
+---
+
+<BaseLayout
+  title="AtlabX | Senior Software Engineering Studio"
+  description="AtlabX (Abuaslam Tech Lab) is a senior software engineering studio building mobile apps (iOS & Android), web platforms, SaaS, and reliable backend systems."
+  canonicalPath="/"
+  structuredData={[faqSchema]}
+>
+  <Hero />
+  <CaseStudies />
+  <Services />
+  <ArchitectureProof />
+  <Process />
+  <Faq />
+  <Contact client:visible />
+</BaseLayout>

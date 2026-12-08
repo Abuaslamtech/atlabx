@@ -1,0 +1,28 @@
+# AtlabX (Abuaslam Tech Lab)
+
+> AtlabX is a senior software engineering studio partnering with startups and businesses globally to design, build, and scale mobile apps (iOS & Android), web platforms, SaaS products, and reliable backend systems.
+
+- Canonical Website: https://atlabx.com
+- Full LLM Context: https://atlabx.com/llms-full.txt
+- Sitemap: https://atlabx.com/sitemap-index.xml
+- Contact Email: hello@atlabx.com
+- WhatsApp: https://wa.me/2347012621296
+- GitHub: https://github.com/abuaslamtech
+- Location & Timezone: Zaria, Nigeria · WAT (UTC+1), overlapping UK/EU & US East
+- Engagement Terms: 100% IP transfer, Day-1 GitHub repo access, NDA on request, USD / GBP / EUR
+
+## Core Pages
+
+- [Home](https://atlabx.com/): Studio overview, capabilities, engineering standards, delivery process, FAQ, and project brief contact form.
+- [Selected Work](https://atlabx.com/work): Full portfolio of shipped mobile, web, e-commerce, and institutional software systems.
+- [Privacy Policy](https://atlabx.com/privacy): Data handling and confidentiality policy.
+- [Terms of Service](https://atlabx.com/terms): Engagement terms and IP ownership policy.
+
+## Case Studies
+
+- [Scath: Digital Banking & Mobile Wallet](https://atlabx.com/work/scath): High-concurrency iOS & Android mobile wallet with biometric payload signing, Redis distributed locking, PostgreSQL ACID ledger, and sub-500ms multi-rail settlement.
+- [Deftaro: Retail Inventory & Offline POS](https://atlabx.com/work/deftaro): Offline-first retail POS & inventory platform built with React Native, Expo, embedded SQLite, and CRDT cloud sync.
+- [Eimaan Maison: Luxury Skincare & Fragrance Store](https://atlabx.com/work/eimaan-maison): Custom headless Next.js e-commerce flagship with multi-currency Stripe & WhatsApp checkout and 60fps micro-interactions.
+- [AsDataPro: VTU & Utility Payments Platform](https://atlabx.com/work/asdatapro): Multi-channel mobile data, airtime, and utility bill payment platform across web and Android with automated wallet funding.
+- [An-Najihun Model Academy: Complete School Suite](https://atlabx.com/work/annajihoon): End-to-end school management suite spanning official website, admin & parent web portals, and staff & parent mobile apps.
+- [SIWESDESK: University SIWES Management System](https://atlabx.com/work/siwesdesk): Production university workflow automation system built for Al-Hikmah University, Ilorin for student onboarding, supervision grading, and ICT result exports.
